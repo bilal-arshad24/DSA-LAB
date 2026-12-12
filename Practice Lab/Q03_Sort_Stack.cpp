@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+
+class Stack {
+    int arr[100]{};
+    int t;
+
+public:
+    Stack() { t = -1; }
+    bool isEmpty() const { return t == -1; }
+    bool isFull() const { return t == 99; }
+    int size() const { return t + 1; }
+
+    bool push(int x) {
+        if (isFull()) return false;
+        arr[++t] = x;
+        return true;
+    }
+
+    int pop() {
+        if (isEmpty()) return 0;
+        return arr[t--];
+    }
+
+    int top() const {
+        if (isEmpty()) return 0;
+        return arr[t];
+    }
+
+    void display() const {
+        for (int i = t; i >= 0; i--)
+            cout << arr[i] << " ";
+        cout << endl;
+    }
+    void sort() {
+        Stack temp;
+        while (!isEmpty()) {
+            int x = pop();
+            while (!temp.isEmpty() && temp.top() > x)
+                push(temp.pop());
+            temp.push(x);
+        }
+        while (!temp.isEmpty()) push(temp.pop());
+    }
+};
+
+int main() {
+    Stack s;
+    s.push(30); s.push(10); s.push(50);
+    s.push(20); s.push(40);
+    s.sort();
+    s.display();
+}
